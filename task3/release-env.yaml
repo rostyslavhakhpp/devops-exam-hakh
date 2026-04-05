@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hakh-release
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-release
+  namespace: hakh-release
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      env: release
+  template:
+    metadata:
+      labels:
+        env: release
+    spec:
+      containers:
+      - name: web
+        image: gashikros/devops-exam:1.0.0
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-release
+  namespace: hakh-release
+spec:
+  selector:
+    env: release
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000
